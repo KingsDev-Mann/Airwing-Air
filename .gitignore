@@ -1,0 +1,6 @@
+backend/.env
+chrome-account-audit/
+chrome-audit/
+chrome-debug/
+.DS_Store
+Thumbs.db

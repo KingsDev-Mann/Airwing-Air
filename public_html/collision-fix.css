@@ -1,0 +1,2 @@
+/* Map labels use the same city names as cards; keep map offsets off content cards. */
+.destination-card.london,.destination-card.dubai,.destination-card.newyork{top:auto!important;left:auto!important}
