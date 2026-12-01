@@ -87,6 +87,11 @@ $('enquiryForm').addEventListener('submit', async event => {
   event.target.reset();
 });
 $('menuButton').addEventListener('click', () => $('navLinks').classList.toggle('mobile-open'));
+const hero = document.querySelector('.hero');
+if (hero) {
+  hero.classList.add('hero-rotating');
+  setInterval(() => hero.classList.toggle('hero-alt'), 10000);
+}
 const carouselTrack = $('carouselTrack');
 if (carouselTrack) {
   let slide = 0; const slides = [...carouselTrack.children]; const dots = $('carouselDots');
