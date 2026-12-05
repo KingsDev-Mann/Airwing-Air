@@ -4,6 +4,11 @@ const accountStyles = document.createElement('link'); accountStyles.rel = 'style
 const accountScript = document.createElement('script'); accountScript.src = 'account.js'; document.body.appendChild(accountScript);
 const API_BASE = '../backend/api';
 const $ = id => document.getElementById(id);
+const sitePreloader = $('sitePreloader');
+if (sitePreloader) {
+  const revealSite = () => setTimeout(() => { sitePreloader.classList.add('is-departing'); setTimeout(() => sitePreloader.classList.add('is-done'), 1050); }, 450);
+  if (document.readyState === 'complete') revealSite(); else window.addEventListener('load', revealSite, { once: true });
+}
 const demoFlights = [
   { flight: 'EW 402', route: 'Lagos → London', time: '12:45', status: 'On time', partner: 'Ewing Airways' },
   { flight: 'EW 512', route: 'Dubai → Lagos', time: '14:30', status: 'Delayed 25 min', partner: 'Ewing Airways' },
