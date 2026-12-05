@@ -25,3 +25,28 @@ document.querySelectorAll('[data-route-choice]').forEach(button=>button.addEvent
 const requestedDestination=new URLSearchParams(window.location.search).get('to'); if(requestedDestination&&page$('bookTo')) page$('bookTo').value=requestedDestination;
 const supportForm=page$('supportForm'); if(supportForm)supportForm.addEventListener('submit',event=>{event.preventDefault();page$('supportMessage').textContent='Your support request has been recorded in demo mode. A representative will follow up shortly.';supportForm.reset();});
 if (page$('seatLayout')) { let aircraft='EW Airbus A350'; let selected=''; const taken=['1B','2C','3D','4A']; const renderSeats=()=>{page$('seatLayout').innerHTML=Array.from({length:30},(_,i)=>{const row=Math.floor(i/6)+1;const letter='ABCDEF'[i%6];const code=`${row}${letter}`;return `<button class="seat ${taken.includes(code)?'taken':''} ${(i%6===2)?'aisle':''} ${selected===code?'selected':''}" ${taken.includes(code)?'disabled':''} data-seat="${code}">${code}</button>`}).join('');document.querySelectorAll('[data-seat]').forEach(btn=>btn.onclick=()=>{selected=btn.dataset.seat;page$('seatSummary').textContent=`${aircraft} · Seat ${selected} selected. Continue to booking when ready.`;renderSeats();});}; document.querySelectorAll('.aircraft-select').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.fleet-card').forEach(card=>card.classList.remove('selected'));const card=btn.closest('.fleet-card');card.classList.add('selected');aircraft=card.dataset.aircraft;page$('seatSummary').textContent=`${aircraft} selected. Choose an available seat.`;});renderSeats(); }
+
+// Simulated transaction workflow: issue a durable trip token after the final booking step.
+if (page$('bookingWizard')) {
+  page$('bookingWizard').addEventListener('submit', () => {
+    const complete = page$('bookingComplete');
+    if (complete.hidden) return;
+    const token = `EW-${Date.now().toString(36).toUpperCase()}`;
+    const booking = { token, from: page$('bookFrom').value, to: page$('bookTo').value, departure: page$('bookDepart').value, returnDate: page$('bookReturn').value, travellers: page$('bookTravellers').value, cabin: page$('bookCabin').value, status: 'Request received', createdAt: new Date().toISOString() };
+    const bookings = JSON.parse(localStorage.getItem('ewingBookings') || '[]');
+    bookings.unshift(booking); localStorage.setItem('ewingBookings', JSON.stringify(bookings.slice(0, 10)));
+    const account = JSON.parse(localStorage.getItem('ewingAccount') || 'null');
+    if (account) { account.savedFlights = Array.from(new Set([booking.token].concat(account.savedFlights || []))); localStorage.setItem('ewingAccount', JSON.stringify(account)); }
+    complete.textContent = `Trip token ${token} issued. Your simulated request is ready for Flight Watch.`;
+  });
+}
+if (page$('tripTokens')) {
+  const bookings = JSON.parse(localStorage.getItem('ewingBookings') || '[]');
+  page$('tripTokens').innerHTML = bookings.length ? bookings.map(booking => `<div class="saved-flight"><div><strong>${booking.token} · ${booking.from} → ${booking.to}</strong><small>${booking.departure || 'Date pending'} · ${booking.cabin}</small></div><span class="watch-badge">${booking.status}</span></div>`).join('') : 'No trip tokens yet. Build a journey to issue one.';
+}
+if (page$('bookingWizard')) {
+  page$('bookingWizard').addEventListener('submit', () => {
+    const complete = page$('bookingComplete'); if (complete.hidden) return;
+    fetch('../backend/api/trips.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ origin: page$('bookFrom').value, destination: page$('bookTo').value, departure_date: page$('bookDepart').value, return_date: page$('bookReturn').value, travellers: page$('bookTravellers').value, cabin: page$('bookCabin').value }) }).catch(() => console.info('Trip token retained in local demo storage while the backend is unavailable.'));
+  });
+}

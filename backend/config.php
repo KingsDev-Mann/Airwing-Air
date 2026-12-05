@@ -14,6 +14,14 @@ function envValue($key, $fallback = null) { return isset($_ENV[$key]) ? $_ENV[$k
 function db() {
     static $pdo = null;
     if ($pdo instanceof PDO) return $pdo;
+    $driver = envValue('DB_DRIVER', 'sqlite');
+    if ($driver === 'sqlite' && in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+        $path = envValue('DB_SQLITE_PATH', __DIR__ . '/data/airwing.sqlite');
+        $folder = dirname($path);
+        if (!is_dir($folder)) @mkdir($folder, 0775, true);
+        $pdo = new PDO('sqlite:' . $path, null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC));
+        return $pdo;
+    }
     $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', envValue('DB_HOST','127.0.0.1'), envValue('DB_PORT','3306'), envValue('DB_NAME','ewing_airways'));
     $pdo = new PDO($dsn, (string) envValue('DB_USER','root'), (string) envValue('DB_PASSWORD',''), array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC));
     return $pdo;

@@ -30,3 +30,17 @@ INSERT IGNORE INTO flights (flight_number, origin, origin_code, destination, des
 ('EW 402','Lagos','LOS','London','LHR',DATE_ADD(NOW(), INTERVAL 45 MINUTE),'on_time',6.5244,3.3792),
 ('EW 512','Dubai','DXB','Lagos','LOS',DATE_ADD(NOW(), INTERVAL 2 HOUR),'delayed',18.2,35.1),
 ('EW 221','Lagos','LOS','Paris','CDG',DATE_ADD(NOW(), INTERVAL 5 HOUR),'boarding',8.4,8.9);
+
+CREATE TABLE IF NOT EXISTS trip_requests (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  token VARCHAR(24) NOT NULL UNIQUE,
+  email VARCHAR(190) NULL,
+  origin VARCHAR(120) NOT NULL,
+  destination VARCHAR(120) NOT NULL,
+  departure_date DATE NOT NULL,
+  return_date DATE NULL,
+  travellers VARCHAR(80) NOT NULL,
+  cabin VARCHAR(40) NOT NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'request_received',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
