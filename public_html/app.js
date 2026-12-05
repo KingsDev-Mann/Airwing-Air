@@ -6,7 +6,7 @@ const API_BASE = '../backend/api';
 const $ = id => document.getElementById(id);
 const sitePreloader = $('sitePreloader');
 if (sitePreloader) {
-  const revealSite = () => setTimeout(() => { sitePreloader.classList.add('is-departing'); setTimeout(() => sitePreloader.classList.add('is-done'), 1050); }, 450);
+  const revealSite = () => setTimeout(() => { sitePreloader.classList.add('is-departing'); setTimeout(() => sitePreloader.classList.add('is-done'), 1100); }, 3200);
   if (document.readyState === 'complete') revealSite(); else window.addEventListener('load', revealSite, { once: true });
 }
 const demoFlights = [
