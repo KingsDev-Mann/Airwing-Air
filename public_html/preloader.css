@@ -1,4 +1,4 @@
-#sitePreloader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#86d9ee 0%,#dff8fb 62%,#fff 100%);transition:opacity .7s ease,visibility .7s ease}
+#sitePreloader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#86d9ee 0%,#dff8fb 62%,#fff 100%);transition:opacity .7s ease,visibility .7s ease;animation:preloader-safety .6s ease 12s forwards}
 #sitePreloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .preloader-sky{position:absolute;inset:0;overflow:hidden}
 .preloader-cloud{position:absolute;width:280px;height:70px;border-radius:999px;background:#fff9;filter:blur(1px);animation:cloud-drift 14s linear infinite}
@@ -21,6 +21,7 @@
   100%{transform:translate3d(0,0,0) scale(10);opacity:0;filter:blur(9px) drop-shadow(0 30px 38px #14728b00)}
 }
 @keyframes cloud-drift{from{translate:0}to{translate:calc(100vw + 600px)}}
+@keyframes preloader-safety{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(max-width:560px){.preloader-plane{width:min(290px,78vw)}.preloader-copy{bottom:16%}}
 
 /* Keep the arrival effect smooth on constrained mobile devices. */
@@ -37,6 +38,8 @@
   100%{transform:scale(7);opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
+  #sitePreloader{animation-delay:2s}
   .preloader-cloud{animation:none}
   .preloader-plane{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
 }
+@media (max-width:600px){#sitePreloader{animation-delay:7s}}

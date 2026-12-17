@@ -8,7 +8,7 @@ const sitePreloader = $('sitePreloader');
 if (sitePreloader) {
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const constrainedDevice = motionQuery.matches || window.innerWidth <= 600 || connection?.saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  const constrainedDevice = motionQuery.matches || window.innerWidth <= 600 || (connection && connection.saveData) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   if (constrainedDevice) sitePreloader.classList.add('preloader-lite');
   const revealDelay = motionQuery.matches ? 250 : constrainedDevice ? 2800 : 6000;
   const departureDuration = motionQuery.matches ? 250 : constrainedDevice ? 850 : 1300;
@@ -21,7 +21,7 @@ if (sitePreloader) {
       setTimeout(() => sitePreloader.classList.add('is-done'), departureDuration);
     }, force ? 0 : revealDelay);
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealSite, { once: true }); else revealSite();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { revealSite(); }, { once: true }); else revealSite();
   window.setTimeout(() => revealSite(true), motionQuery.matches ? 700 : constrainedDevice ? 3600 : 7200);
 }
 const demoFlights = [
