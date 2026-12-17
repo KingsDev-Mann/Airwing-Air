@@ -26,7 +26,7 @@
 /* Keep the arrival effect smooth on constrained mobile devices. */
 .preloader-lite .preloader-plane{filter:none;animation:plane-approach-lite 2.3s cubic-bezier(.2,.72,.25,1) forwards}
 .preloader-lite .preloader-cloud{animation-duration:24s;filter:none}
-.preloader-lite.is-departing .preloader-plane{animation:plane-depart-lite .8s cubic-bezier(.55,.02,.85,.32) forwards}
+#sitePreloader.preloader-lite.is-departing .preloader-plane{animation:plane-depart-lite .8s cubic-bezier(.55,.02,.85,.32) forwards}
 @keyframes plane-approach-lite{
   0%{transform:translate3d(0,12vh,0) scale(.08);opacity:.16}
   72%{transform:translate3d(0,1vh,0) scale(.88);opacity:.92}

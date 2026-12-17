@@ -12,8 +12,17 @@ if (sitePreloader) {
   if (constrainedDevice) sitePreloader.classList.add('preloader-lite');
   const revealDelay = motionQuery.matches ? 250 : constrainedDevice ? 2800 : 6000;
   const departureDuration = motionQuery.matches ? 250 : constrainedDevice ? 850 : 1300;
-  const revealSite = () => setTimeout(() => { sitePreloader.classList.add('is-departing'); setTimeout(() => sitePreloader.classList.add('is-done'), departureDuration); }, revealDelay);
-  if (document.readyState === 'complete') revealSite(); else window.addEventListener('load', revealSite, { once: true });
+  let revealStarted = false;
+  const revealSite = (force = false) => {
+    if (revealStarted) return;
+    revealStarted = true;
+    setTimeout(() => {
+      sitePreloader.classList.add('is-departing');
+      setTimeout(() => sitePreloader.classList.add('is-done'), departureDuration);
+    }, force ? 0 : revealDelay);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealSite, { once: true }); else revealSite();
+  window.setTimeout(() => revealSite(true), motionQuery.matches ? 700 : constrainedDevice ? 3600 : 7200);
 }
 const demoFlights = [
   { flight: 'EW 402', route: 'Lagos → London', time: '12:45', status: 'On time', partner: 'Ewing Airways' },
