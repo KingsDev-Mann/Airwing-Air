@@ -6,7 +6,13 @@ const API_BASE = '../backend/api';
 const $ = id => document.getElementById(id);
 const sitePreloader = $('sitePreloader');
 if (sitePreloader) {
-  const revealSite = () => setTimeout(() => { sitePreloader.classList.add('is-departing'); setTimeout(() => sitePreloader.classList.add('is-done'), 1300); }, 6000);
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const constrainedDevice = motionQuery.matches || window.innerWidth <= 600 || connection?.saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  if (constrainedDevice) sitePreloader.classList.add('preloader-lite');
+  const revealDelay = motionQuery.matches ? 250 : constrainedDevice ? 2800 : 6000;
+  const departureDuration = motionQuery.matches ? 250 : constrainedDevice ? 850 : 1300;
+  const revealSite = () => setTimeout(() => { sitePreloader.classList.add('is-departing'); setTimeout(() => sitePreloader.classList.add('is-done'), departureDuration); }, revealDelay);
   if (document.readyState === 'complete') revealSite(); else window.addEventListener('load', revealSite, { once: true });
 }
 const demoFlights = [
